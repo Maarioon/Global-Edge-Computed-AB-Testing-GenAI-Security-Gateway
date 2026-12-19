@@ -1,5 +1,7 @@
 # Global Edge-Computed A/B Testing & GenAI Security Gateway
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 CloudFront and WAF in front of a private Bedrock backend: experiment headers stamped at the edge, prompts validated, and the model reached only over PrivateLink.
 
 ![Architecture](docs/architecture.svg)
@@ -32,10 +34,19 @@ Generative AI features need to be fast worldwide without exposing the model back
 
 ## Getting started
 
+Full detail, with Windows and macOS/Linux commands, expected output and troubleshooting, is in the [step-by-step guide](docs/STEP-BY-STEP.md). The short version:
+
+1. Install Git and Python 3.11+ (add Docker Desktop and Terraform if the guide's prerequisites list them).
+2. Clone and enter the repo: `git clone https://github.com/Maarioon/Global-Edge-Computed-AB-Testing-GenAI-Security-Gateway.git` then `cd` into it.
+3. Create and activate a virtual environment: `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1` (Windows) or `source .venv/bin/activate` (macOS/Linux).
+4. Install and test:
+
 ```bash
 pip install -r requirements-dev.txt && python -m pytest
 cd terraform && terraform init -backend=false && terraform validate
 ```
+
+5. Continue with *Build and understand it, step by step* in the guide to run the stack, deploy and adapt it.
 
 ## How to prove it works
 
